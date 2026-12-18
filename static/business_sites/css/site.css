@@ -1,0 +1,25 @@
+/* Ko‘chmas mulk agentligi: me’moriy chizma: oq-qog‘oz fon, qarag‘ay yashili va guruch rangli chiziqlar, Libre Caslon Display sarlavhalari va Work Sans matni; bosh sahifada xona o‘lchamlari yozilgan uy rejasi. */
+:root{--bg:#fbfaf6;--surface:#fff;--ink:#17261f;--muted:#5b6a62;--line:#d9dccf;--brass:#b08a3e;--radius:2px;--btn-radius:2px;--display:"Libre Caslon Display",Georgia,serif;--body:"Work Sans",system-ui,sans-serif}
+h1,h2,h3{font-weight:400}h1{font-size:clamp(2.4rem,5vw,4.2rem);line-height:1.05}h2{font-size:clamp(1.8rem,3vw,2.6rem)}h3{font-family:var(--body);font-weight:600;font-size:1.05rem}
+.hero{background:linear-gradient(var(--line) 1px,transparent 1px) 0 0/28px 28px,linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/28px 28px;background-color:var(--bg);border-bottom:1px solid var(--line)}
+.hero-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center;padding-block:clamp(36px,6vw,80px)}
+.hero-copy{display:grid;gap:20px}.lead{background:var(--bg)}
+.finder{display:grid;grid-template-columns:1fr 1fr;gap:0;background:var(--surface);border:1px solid var(--ink);box-shadow:8px 8px 0 var(--accent)}
+.finder label{display:grid;gap:2px;padding:10px 14px;border-bottom:1px solid var(--line)}.finder label:nth-child(odd){border-right:1px solid var(--line)}
+.finder span{font-size:.8rem;color:var(--muted)}.finder select,.finder input{border:0;padding:4px 0;font-size:1rem;background:none;min-height:34px}
+.finder .btn{grid-column:2;min-height:56px}
+.plan{margin:0;background:var(--surface);border:1px solid var(--ink);padding:18px}
+.plan svg{display:block;width:100%;height:auto}
+.wall{fill:none;stroke:var(--ink);stroke-width:8}.room{fill:#fff;stroke:var(--ink);stroke-width:3;cursor:pointer;transition:fill .2s}.room:hover,.room[aria-pressed=true]{fill:color-mix(in srgb,var(--brass) 22%,#fff)}
+.door{stroke:#fff;stroke-width:6}.plan text{font:500 13px var(--body);text-anchor:middle;fill:var(--ink);pointer-events:none}.plan .m{fill:var(--brass);font-weight:600}
+.plan figcaption{margin-top:12px;min-height:48px;color:var(--muted)}.plan b{color:var(--ink)}
+.items{grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px}.group-title{font-family:var(--display);font-weight:400;font-size:1.5rem}
+.item{background:var(--surface);border:1px solid var(--line);display:grid;gap:6px;padding:0 0 18px;align-content:start}
+.item::before{content:"";height:150px;background:linear-gradient(135deg,transparent 48%,var(--line) 49% 51%,transparent 52%),linear-gradient(45deg,transparent 48%,var(--line) 49% 51%,transparent 52%),#f3f1ea;margin-bottom:8px}
+.item:has(.item-img)::before{display:none}.item>*{padding-inline:18px}.item-img{padding:0}
+.item-name{font:400 1.35rem var(--display)}.item-meta{order:-1;padding-top:12px;color:var(--brass);font-weight:600}.item-price{font-size:1.2rem;font-weight:600}.item-link{color:var(--accent)}
+.steps ol{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;counter-reset:s}.steps li{counter-increment:s;border-top:3px solid var(--brass);padding-top:14px;display:grid;gap:6px}.steps li::before{content:counter(s);font:400 2.2rem var(--display);color:var(--accent)}
+.visit{background:var(--accent);color:#fff}.visit dt{color:#c9d8cf}.visit a:not(.btn){color:#fff}.visit .btn{background:var(--brass);color:#fff}.foot{background:#102a22}
+.form{background:#fff;border:1px solid var(--line);padding:clamp(20px,3vw,34px)}
+@media(max-width:900px){.hero-in{grid-template-columns:minmax(0,1fr)}.steps ol{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.finder{grid-template-columns:1fr}.finder label:nth-child(odd){border-right:0}.finder .btn{grid-column:1}.plan text{font-size:16px}}

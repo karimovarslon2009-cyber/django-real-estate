@@ -1,0 +1,52 @@
+{% extends "business_sites/base.html" %}
+{% load static %}
+{% block title %}{{ site.title }}: {{ site.hero }}{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="wrap hero-in">
+    <div class="hero-copy">
+      <h1>{{ site.hero }}</h1>
+      <p class="lead">{{ site.description }}</p>
+      <form class="finder" method="get" action="{% url 'contact' %}">
+        <label><span>Maqsad</span><select name="purpose"><option>Sotib olish</option><option>Ijaraga olish</option><option>Sotish</option><option>Ijaraga berish</option></select></label>
+        <label><span>Mulk turi</span><select name="property_type"><option>Xonadon</option><option>Hovli</option><option>Tijorat joyi</option></select></label>
+        <label><span>Tuman</span><input name="district" placeholder="Masalan: Chilonzor"></label>
+        <button class="btn" type="submit">Qidirish</button>
+      </form>
+    </div>
+    <figure class="plan" data-picker>
+      <svg viewBox="0 0 400 300" role="img" aria-label="Uch xonali xonadon rejasi">
+        <rect x="10" y="10" width="380" height="280" class="wall"/>
+        <rect x="10" y="10" width="170" height="150" class="room" data-pick="0"/>
+        <rect x="180" y="10" width="210" height="150" class="room" data-pick="1"/>
+        <rect x="10" y="160" width="120" height="130" class="room" data-pick="2"/>
+        <rect x="130" y="160" width="140" height="130" class="room" data-pick="3"/>
+        <rect x="270" y="160" width="120" height="130" class="room" data-pick="4"/>
+        <path d="M70 160h40M220 160h40M130 210v40M270 200v40M330 160h30" class="door"/>
+        <text x="95" y="80">Yotoqxona</text><text x="95" y="100" class="m">16 m²</text>
+        <text x="285" y="80">Mehmonxona</text><text x="285" y="100" class="m">24 m²</text>
+        <text x="70" y="225">Bolalar</text><text x="70" y="245" class="m">12 m²</text>
+        <text x="200" y="225">Oshxona</text><text x="200" y="245" class="m">14 m²</text>
+        <text x="330" y="225">Hammom</text><text x="330" y="245" class="m">6 m²</text>
+      </svg>
+      <figcaption>
+        <p data-panel="0" hidden><b>Yotoqxona, 16 m².</b> Derazasi hovliga qaragan, shovqinsiz.</p>
+        <p data-panel="1"><b>Mehmonxona, 24 m².</b> Ikki deraza va balkon. Xonani bossangiz, izohi shu yerda chiqadi.</p>
+        <p data-panel="2" hidden><b>Bolalar xonasi, 12 m².</b> Quyosh tomonda, devor shkafi bor.</p>
+        <p data-panel="3" hidden><b>Oshxona, 14 m².</b> Ovqatlanish joyi bilan birga.</p>
+        <p data-panel="4" hidden><b>Hammom, 6 m².</b> Dush va kir yuvish mashinasi joyi.</p>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+<section class="wrap block">
+  <div class="block-head"><h2>Yangi obyektlar</h2><a href="{% url 'catalog' %}">Hammasi</a></div>
+  {% include "business_sites/_items.html" %}
+</section>
+<section class="wrap block steps">
+  <h2>Bitim qanday o‘tadi</h2>
+  <ol><li><h3>Tanlash</h3><p>Talabingiz bo‘yicha 3–5 ta obyekt yuboramiz.</p></li><li><h3>Ko‘rish</h3><p>Agent bilan birga boramiz, savollarga javob beramiz.</p></li><li><h3>Tekshirish</h3><p>Hujjatlar va qarzdorlikni ko‘ramiz.</p></li><li><h3>Bitim</h3><p>Notarius va to‘lovgacha yoningizdamiz.</p></li></ol>
+</section>
+{% include "business_sites/_faq.html" %}
+{% include "business_sites/_visit.html" %}
+{% endblock %}
